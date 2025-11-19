@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { getProductById } from "@/lib/pricing-data";
 import { Button } from "@/components/ui/button";
@@ -8,7 +8,7 @@ import { IconCircleCheckFilled, IconLoader2 } from "@tabler/icons-react";
 import { useAuth } from "@/lib/auth-context";
 import Link from "next/link";
 
-export default function DashboardPage() {
+function DashboardContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
@@ -142,6 +142,20 @@ export default function DashboardPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center">
+          <IconLoader2 className="h-8 w-8 animate-spin" />
+        </div>
+      }
+    >
+      <DashboardContent />
+    </Suspense>
   );
 }
 
